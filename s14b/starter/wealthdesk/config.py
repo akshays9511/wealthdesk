@@ -1,6 +1,15 @@
 import os
 from pathlib import Path
 
+from dotenv import find_dotenv, load_dotenv
+
+# Load .env here rather than in each entry point. app.py and evaluate.py call
+# load_dotenv() themselves, but `python -m wealthdesk.agent` and pytest import
+# this module directly and would otherwise see no key. find_dotenv() walks up
+# from the cwd to the repo root, where .env actually lives. load_dotenv does not
+# override variables already set, so a real environment still wins.
+load_dotenv(find_dotenv())
+
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 if not GROQ_API_KEY:
     raise ValueError(

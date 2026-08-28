@@ -23,17 +23,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).parent))
-
-# On Windows the console defaults to cp1252, which cannot encode characters the
-# LLM routinely emits (U+2019 curly quote, U+2011 non-breaking hyphen, U+202F
-# narrow no-break space). Any print() carrying that text would raise
-# UnicodeEncodeError and kill the node mid-graph. errors="replace" guarantees a
-# log line can never crash a request.
-for _stream in (sys.stdout, sys.stderr):
-    if hasattr(_stream, "reconfigure"):
-        _stream.reconfigure(encoding="utf-8", errors="replace")
-
-load_dotenv()
+load_dotenv()  # wealthdesk/config.py also loads it, for the non-Streamlit entry points
 
 from wealthdesk.agent import build_graph  # noqa: E402
 
